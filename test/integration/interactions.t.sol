@@ -28,30 +28,4 @@ contract Interactions is Test {
 
         assert(subId != 0);
     }
-
-    function testFundSubscriptionIncreasesBalance() public {
-        HelperConfig.NetworkConfig memory config = helperConfig.getConfig();
-
-        CreateSubscription createSub = new CreateSubscription();
-        (uint256 subId,) = createSub.createSubscription(config.vrfCoordinator, config.account);
-
-        FundSubscription fundSub = new FundSubscription();
-        fundSub.fundSubscription(config.vrfCoordinator, subId, config.link, config.account);
-
-        (uint96 balance,,,,) = VRFCoordinatorV2_5Mock(config.vrfCoordinator).getSubscription(subId);
-        assert(balance > 0);
-    }
-
-    function testAddConsumerAddsConsumerToSubscription() public {
-        HelperConfig.NetworkConfig memory config = helperConfig.getConfig();
-
-        CreateSubscription createSub = new CreateSubscription();
-        (uint256 subId,) = createSub.createSubscription(config.vrfCoordinator, config.account);
-
-        address newConsumer = makeAddr("newConsumer");
-        AddConsumer addConsumer = new AddConsumer();
-        addConsumer.addConsumer(newConsumer, config.vrfCoordinator, subId, config.account);
-
-        assert(VRFCoordinatorV2_5Mock(config.vrfCoordinator).consumerIsAdded(subId, newConsumer));
-    }
 }

@@ -13,8 +13,8 @@
   },
   "lib/forge-std": {
     "tag": {
-      "name": "v1.17.0",
-      "rev": "f3dae6e6ee381f25eb6a246f7da9b85c91a68219"
+      "name": "v1.8.2",
+      "rev": "978ac6fadb62f5f0b723c996f64be52eddba6801"
     }
   },
   "lib/foundry-devops": {
